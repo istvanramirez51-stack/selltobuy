@@ -1,58 +1,127 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+```markdown
+# 🛍️ selltobuy - Marketplace Kampus
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+Platform jual beli online untuk mahasiswa yang mudah, cepat, dan terpercaya. Dibangun menggunakan Laravel 11 dengan antarmuka modern bergaya **Claymorphism** yang sepenuhnya responsif (Mobile & Desktop).
 
-## About Laravel
+![Laravel](https://img.shields.io/badge/Laravel-11.x-FF2D20?style=for-the-badge&logo=laravel&logoColor=white)
+![PHP](https://img.shields.io/badge/PHP-8.2+-777BB4?style=for-the-badge&logo=php&logoColor=white)
+![Bootstrap](https://img.shields.io/badge/Bootstrap-5.3-7952B3?style=for-the-badge&logo=bootstrap&logoColor=white)
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## ✨ Fitur Utama
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+### Untuk Pembeli (Customer)
+- 🛒 **Keranjang Belanja:** Tambah produk ke keranjang dengan notifikasi real-time (AJAX).
+- 📦 **Checkout Cepat:** Pilihan checkout langsung (buat pesanan) atau via WhatsApp.
+- 🧾 **Struk Digital & Upload Bukti Bayar:** Upload bukti pembayaran langsung di halaman struk.
+- 🚚 **Lacak Pesanan:** Status pesanan dan Nomor Resi otomatis muncul jika sudah dikirim.
+- ❌ **Batalkan Pesanan:** Bisa membatalkan pesanan jika belum dibayar (stok otomatis kembali).
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+### Untuk Penjual (Seller)
+- 📊 **Dashboard Pendapatan:** Grafik pendapatan 7 hari terakhir dan total uang masuk.
+- 🔔 **Notifikasi Pesanan Real-time:** Badge merah muncul otomatis di sidebar saat ada pesanan baru.
+- 📦 **Kelola Produk:** CRUD produk lengkap dengan preview foto sebelum upload.
+- 🚚 **Manajemen Pesanan:** Verifikasi bukti bayar, proses pesanan, dan input nomor resi.
 
-## Learning Laravel
+### Untuk Admin
+- 👥 **Manajemen User:** Kelola role (Admin/Seller/Customer) dan hapus user.
+- 📦 **Manajemen Produk:** Pantau dan hapus produk yang melanggar aturan.
+- 🚩 **Sistem Laporan:** Pembeli bisa melaporkan produk penipuan/scam, admin bisa menyelesaikannya.
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+## 🎨 Tampilan (UI/UX)
+- Desain modern menggunakan **Claymorphism** (bayangan empuk, sudut membulat).
+- Navigasi bawah (Bottom Nav) melayang (floating) khusus untuk tampilan Mobile/Android.
+- Responsif penuh di berbagai ukuran layar.
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+## 🛠️ Teknologi yang Digunakan
+- **Backend:** Laravel 11 (PHP 8.2+)
+- **Frontend:** Blade Templating Engine, Bootstrap 5.3, Bootstrap Icons, Chart.js, AOS (Animate On Scroll).
+- **Database:** MySQL / PostgreSQL
+- **Arsitektur:** MVC, Eloquent ORM, AJAX Fetch API.
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+## 🚀 Cara Instalasi (Lokal)
 
-## Agentic Development
+1. **Clone Repository**
+   ```bash
+   git clone https://github.com/USERNAME_ANDA/sell-and-buy.git
+   cd sell-and-buy
+   ```
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+2. **Install Dependencies**
+   ```bash
+   composer install
+   ```
 
-```bash
-composer require laravel/boost --dev
+3. **Setup Environment**
+   ```bash
+   cp .env.example .env
+   php artisan key:generate
+   ```
 
-php artisan boost:install
+4. **Konfigurasi Database di `.env`**
+   ```env
+   DB_DATABASE=sell_and_buy
+   DB_USERNAME=root
+   DB_PASSWORD=
+   ```
+
+5. **Jalankan Migrasi & Storage Link**
+   ```bash
+   php artisan migrate
+   php artisan storage:link
+   ```
+
+6. **Jalankan Server**
+   ```bash
+   php artisan serve
+   ```
+   Buka `http://localhost:8000` di browser Anda.
+
+## 📄 Lisensi
+Proyek ini dibuat untuk tujuan edukasi dan portofolio.
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+---
 
-## Contributing
+### 2. Cara Setting File `.env`
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+File `.env` adalah file rahasia yang mengatur konfigurasi aplikasi Anda. **Jangan pernah meng-upload file ini ke GitHub** (pastikan `.env` ada di dalam file `.gitignore`).
 
-## Code of Conduct
+Berikut adalah bagian-bagian penting yang harus Anda ubah di file `.env` (di komputer lokal Anda):
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+**A. Untuk XAMPP (Lokal):**
+Pastikan bagian databasenya seperti ini (sesuaikan dengan nama database di phpMyAdmin Anda):
+```env
+APP_NAME="selltobuy"
+APP_ENV=local
+APP_DEBUG=true
+APP_URL=http://localhost:8000
 
-## Security Vulnerabilities
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=sell_and_buy   # Ganti dengan nama database XAMPP Anda
+DB_USERNAME=root           # Default XAMPP
+DB_PASSWORD=               # Kosongkan jika XAMPP tidak pakai password
+```
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+**B. Jika Anda ingin mencoba deploy ke cloud (misalnya pakai Supabase tadi):**
+Ubah bagian database menjadi PostgreSQL dan masukkan koneksi Supabase:
+```env
+APP_ENV=production
+APP_DEBUG=false
+APP_URL=https://link-domain-online-anda.com
 
-## License
+DB_CONNECTION=pgsql
+DB_HOST=db.ilxalypytlgcvnwrspul.supabase.co  # Host dari Supabase
+DB_PORT=5432
+DB_DATABASE=postgres
+DB_USERNAME=postgres
+DB_PASSWORD=password_supabase_anda  # Password Supabase Anda
+```
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+Silakan ganti isi `README.md` di GitHub Anda, dan pastikan file `.env` di komputer Anda sudah benar! Jika README sudah di-update, jangan lupa jalankan:
+```bash
+git add .
+git commit -m "Update README.md"
+git push
+```
