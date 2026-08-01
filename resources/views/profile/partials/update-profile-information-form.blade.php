@@ -2,6 +2,7 @@
     <header class="mb-3">
         <h5 class="fw-bold text-dark">Informasi Profil</h5>
         <p class="text-muted small">Perbarui informasi profil dan alamat email akun Anda.</p>
+        <link rel="icon" type="image/x-icon" href="{{ asset('selltobuy.ico') }}">
     </header>
 
     <form id="send-verification" method="post" action="{{ route('verification.send') }}">

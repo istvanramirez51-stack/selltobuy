@@ -2,6 +2,7 @@
     <header class="mb-3">
         <h5 class="fw-bold text-dark">Perbarui Kata Sandi</h5>
         <p class="text-muted small">Pastikan akun Anda menggunakan kata sandi yang panjang dan acak agar tetap aman.</p>
+        <link rel="icon" type="image/x-icon" href="{{ asset('selltobuy.ico') }}">
     </header>
 
     <form method="post" action="{{ route('password.update') }}" class="mt-3">

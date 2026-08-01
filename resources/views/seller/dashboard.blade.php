@@ -1,7 +1,7 @@
 @extends('layouts.seller')
 
 @section('title', 'Dashboard Seller - selltobuy')
-
+<link rel="icon" type="image/x-icon" href="{{ asset('selltobuy.ico') }}">
 @section('content')
 <div class="p-4 mb-4 text-white rounded-4" style="background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);">
     <h2 class="fw-bold mb-2">Selamat Datang di SellToBuy, {{ auth()->user()->name ?? 'Penjual' }}! 👋</h2>

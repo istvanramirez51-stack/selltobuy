@@ -2,6 +2,7 @@
     <header class="mb-3">
         <h5 class="fw-bold text-danger">Hapus Akun</h5>
         <p class="text-muted small">Setelah akun Anda dihapus, semua sumber daya dan datanya akan dihapus secara permanen.</p>
+        <link rel="icon" type="image/x-icon" href="{{ asset('selltobuy.ico') }}">
     </header>
 
     <button type="button" class="btn btn-outline-danger rounded-pill px-4" data-bs-toggle="modal" data-bs-target="#confirmUserDeletionModal">

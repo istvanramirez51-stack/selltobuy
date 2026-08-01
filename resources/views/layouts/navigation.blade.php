@@ -1,3 +1,4 @@
+<link rel="icon" type="image/x-icon" href="{{ asset('selltobuy.ico') }}">
 <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top shadow-sm">
     <div class="container">
         <a class="navbar-brand fw-bold text-primary" href="{{ route('home') }}">

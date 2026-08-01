@@ -3,7 +3,7 @@
 @section('title', 'Kelola Produk - selltobuy')
 
 @section('content')
-
+<link rel="icon" type="image/x-icon" href="{{ asset('selltobuy.ico') }}">
 <div class="d-flex align-items-center justify-content-between mb-4">
     <div>
         <h4 class="fw-bold text-dark m-0">Kelola Produk Saya</h4>

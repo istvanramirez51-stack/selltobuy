@@ -1,7 +1,7 @@
 @extends('layouts.seller')
 
 @section('title', 'Pesanan Masuk - selltobuy')
-
+<link rel="icon" type="image/x-icon" href="{{ asset('selltobuy.ico') }}">
 @section('content')
 <div class="container-fluid p-4">
     <div class="d-flex align-items-center justify-content-between mb-4">

@@ -3,7 +3,7 @@
 @section('title', 'Dashboard Pembeli - selltobuy')
 
 @section('content')
-
+<link rel="icon" type="image/x-icon" href="{{ asset('selltobuy.ico') }}">
 {{-- Welcome Banner --}}
 <div class="p-4 mb-4 text-white rounded-4" style="background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);">
     <span class="badge bg-info text-dark fw-bold px-3 py-1 rounded-pill mb-2 d-inline-block">
