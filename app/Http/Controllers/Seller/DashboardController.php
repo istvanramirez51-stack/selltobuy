@@ -21,7 +21,6 @@ class DashboardController extends Controller
 
         // 1. Statistik Kartu Dasar
         $totalProducts = Product::where('user_id', $sellerId)->count();
-        $promotedProducts = Product::where('user_id', $sellerId)->where('is_promoted', true)->count();
         $chatsCount = Chat::where('receiver_id', $sellerId)->count(); 
 
         // Hitung Pesanan yang perlu diproses (Status Paid)
@@ -30,13 +29,28 @@ class DashboardController extends Controller
                 $q->where('status', 'paid');
             })->count();
 
-        // Hitung Total Pendapatan
-        $totalRevenue = OrderItem::where('seller_id', $sellerId)
+        // 2. Hitung Pendapatan
+        // Pendapatan Proses (Paid & Processed & Shipped)
+        $pendingRevenue = OrderItem::where('seller_id', $sellerId)
             ->whereHas('order', function($q) {
-                $q->whereIn('status', ['paid', 'processed', 'shipped', 'completed']);
+                $q->whereIn('status', ['paid', 'processed', 'shipped']);
             })->sum(DB::raw('qty * price'));
 
-        // 2. Data Grafik Pendapatan 7 Hari Terakhir
+        // Pendapatan Selesai (Completed)
+        $completedRevenue = OrderItem::where('seller_id', $sellerId)
+            ->whereHas('order', function($q) {
+                $q->where('status', 'completed');
+            })->sum(DB::raw('qty * price'));
+
+        $totalRevenue = $pendingRevenue + $completedRevenue;
+
+        // 3. Peringatan Stok Menipis (Stok <= 5)
+        $lowStocks = Product::where('user_id', $sellerId)
+                    ->where('stock', '<=', 5)
+                    ->orderBy('stock', 'asc')
+                    ->get();
+
+        // 4. Data Grafik Pendapatan 7 Hari Terakhir
         $activityDays = [];
         $revenueCounts = [];
 
@@ -53,7 +67,7 @@ class DashboardController extends Controller
             $revenueCounts[] = $dailyRevenue;
         }
 
-        // 3. Data Grafik Kategori Produk
+        // 5. Data Grafik Kategori Produk
         $categories = Category::withCount(['products' => function ($query) use ($sellerId) {
             $query->where('user_id', $sellerId);
         }])->get();
@@ -62,7 +76,9 @@ class DashboardController extends Controller
         $categoryCounts = $categories->pluck('products_count')->toArray();
 
         return view('seller.dashboard', compact(
-            'totalProducts', 'promotedProducts', 'chatsCount', 'newOrdersCount', 'totalRevenue', 
+            'totalProducts', 'chatsCount', 'newOrdersCount', 
+            'pendingRevenue', 'completedRevenue', 'totalRevenue',
+            'lowStocks',
             'categoryNames', 'categoryCounts', 'activityDays', 'revenueCounts'
         ));
     }
@@ -106,5 +122,5 @@ class DashboardController extends Controller
             })->count();
 
         return response()->json(['count' => $count]);
-    }
+    } 
 }

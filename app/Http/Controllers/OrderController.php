@@ -199,7 +199,12 @@ class OrderController extends Controller
                     ->take(3)
                     ->get();
 
-        return view('buyer.dashboard', compact('orders'));
+        // HITUNG PESANAN YANG SEDANG AKTIF (Notifikasi)
+        $activeOrdersCount = Order::where('user_id', auth()->id())
+                            ->whereIn('status', ['paid', 'processed', 'shipped'])
+                            ->count();
+
+        return view('buyer.dashboard', compact('orders', 'activeOrdersCount'));
     }
 
     // 4. Halaman Riwayat Pesanan Pembeli (Pesanan Saya)
@@ -240,7 +245,7 @@ class OrderController extends Controller
         return back()->with('success', 'Bukti pembayaran berhasil diunggah! Penjual akan segera memverifikasi.');
     }
 
-    // 6. FUNGSI BARU: Pembatalan Pesanan & Pengembalian Stok
+    // 6. Fungsi Pembatalan Pesanan & Pengembalian Stok
     public function cancelOrder($id)
     {
         $order = Order::findOrFail($id);

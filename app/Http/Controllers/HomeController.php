@@ -6,6 +6,7 @@ use App\Models\Product;
 use App\Models\Category;
 use App\Models\Review;
 use App\Models\Report;
+use App\Models\User; // TAMBAHKAN INI
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 
@@ -17,16 +18,35 @@ class HomeController extends Controller
 
         $query = Product::with('category', 'seller')->where('status', 'active');
 
-        if ($request->has('category') && $request->category != '') {$query->whereHas('category', function ($q) use ($request) {
-                $q->where('slug',$request->category);
+        // Filter Kategori
+        if ($request->has('category') && $request->category != '') {
+            $query->whereHas('category', function ($q) use ($request) {
+                $q->where('slug', $request->category);
             });
         }
 
-        if ($request->has('search') &&$request->search != '') {
-            $query->where('title', 'like', '\%' .$request->search . '%');
+        // Pencarian
+        if ($request->has('search') && $request->search != '') {
+            $query->where('title', 'like', '%' . $request->search . '%')
+                  ->orWhere('name', 'like', '%' . $request->search . '%');
         }
 
-        $products =$query->latest()->paginate(12);
+        // SORTIR PRODUK
+        switch ($request->sort) {
+            case 'price_asc':
+                $query->orderBy('price', 'asc');
+                break;
+            case 'price_desc':
+                $query->orderBy('price', 'desc');
+                break;
+            case 'newest':
+                $query->latest();
+                break;
+            default:
+                $query->latest(); // Default urutan terbaru
+        }
+
+        $products = $query->paginate(12);
 
         $promotedProducts = Product::with('category', 'seller')
             ->where('status', 'active')
@@ -44,13 +64,13 @@ class HomeController extends Controller
             ->where('slug', $slug)
             ->firstOrFail();
 
-        $avgRating =$product->reviews()->avg('rating') ?: 0;
+        $avgRating = $product->reviews()->avg('rating') ?: 0;
 
-       return view('products.show', compact('product', 'avgRating'));
+        return view('products.show', compact('product', 'avgRating'));
     }
 
     // Simpan Ulasan / Rating
-    public function storeReview(Request $request,$id)
+    public function storeReview(Request $request, $id)
     {
         $request->validate([
             'rating'  => 'required|integer|min:1|max:5',
@@ -67,27 +87,37 @@ class HomeController extends Controller
         return back()->with('success', 'Ulasan berhasil ditambahkan!');
     }
 
+    // Laporan Produk
+    public function storeReport(Request $request, $id)
+    {
+        $request->validate([
+            'reason' => 'required|string|max:255',
+        ]);
 
-// Tambahkan fungsi ini di dalam class
-public function storeReport(Request $request, $id)
-{
-    $request->validate([
-        'reason' => 'required|string|max:255',
-    ]);
+        $existingReport = Report::where('product_id', $id)->where('user_id', auth()->id())->first();
+        if ($existingReport) {
+            return back()->with('error', 'Anda sudah pernah melaporkan produk ini.');
+        }
 
-    // Cek apakah user sudah pernah melaporkan produk ini
-    $existingReport = Report::where('product_id', $id)->where('user_id', auth()->id())->first();
-    if ($existingReport) {
-        return back()->with('error', 'Anda sudah pernah melaporkan produk ini.');
+        Report::create([
+            'product_id' => $id,
+            'user_id' => auth()->id(),
+            'reason' => $request->reason,
+            'status' => 'pending'
+        ]);
+
+        return back()->with('success', 'Laporan Anda telah dikirim ke Admin. Terima kasih.');
     }
 
-    Report::create([
-        'product_id' => $id,
-        'user_id' => auth()->id(),
-        'reason' => $request->reason,
-        'status' => 'pending'
-    ]);
+    // Halaman Toko Penjual
+    public function storefront($id)
+    {
+        $seller = User::findOrFail($id);
+        $products = Product::where('user_id', $id)
+                    ->where('status', 'active')
+                    ->latest()
+                    ->get();
 
-    return back()->with('success', 'Laporan Anda telah dikirim ke Admin. Terima kasih.');
-}
+        return view('storefront', compact('seller', 'products'));
+    }
 }

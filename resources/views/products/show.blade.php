@@ -43,7 +43,6 @@
             top: 0;
             z-index: 100;
             box-shadow: 0 4px 12px rgba(148,163,184,0.1);
-            /* FIX NAVBAR: Buat stacking context sendiri */
             isolation: isolate;
         }
 
@@ -60,13 +59,11 @@
             color: var(--clay-text);
             position: relative;
             z-index: 102;
-            /* FIX: Pastikan bisa diklik */
             pointer-events: auto;
         }
 
         .brand-logo span { color: var(--brand-cyan); }
 
-        /* FIX CART: Paling penting - nav-link-light untuk icon keranjang */
         .nav-link-light {
             color: var(--clay-text-muted) !important;
             font-size: 0.875rem;
@@ -75,18 +72,14 @@
             transition: color 0.2s;
             position: relative;
             z-index: 102;
-            /* FIX: Pointer events HARUS auto */
             pointer-events: auto !important;
-            /* FIX: Display block untuk area klik lebih besar */
             display: inline-flex;
             align-items: center;
             justify-content: center;
             min-width: 44px;
             min-height: 44px;
             border-radius: 8px;
-            /* FIX: Tap highlight untuk mobile */
             -webkit-tap-highlight-color: rgba(14, 165, 233, 0.1);
-            /* FIX: Kursor pointer */
             cursor: pointer;
         }
 
@@ -99,10 +92,8 @@
             transform: scale(0.95);
         }
 
-        /* FIX BADGE: Jangan biarkan badge blok klik ke link parent */
         .cart-count-badge {
             pointer-events: none !important;
-            /* FIX: Badge tetap di atas icon tapi tidak blok event */
             z-index: 103;
         }
 
@@ -327,7 +318,6 @@
                 <span class="d-none d-sm-inline">Kembali ke Katalog</span>
             </a>
             @auth
-                {{-- FIX CART: Wrapper div dengan z-index tinggi --}}
                 <div style="position: relative; z-index: 102;">
                     <a href="{{ route('cart.index') }}" class="nav-link-light">
                         <i class="bi bi-cart3 fs-5"></i>
@@ -385,7 +375,9 @@
             <div class="seller-card mt-3 d-lg-none">
                 <div class="seller-avatar"><i class="bi bi-shop"></i></div>
                 <div>
-                    <div class="fw-bold" style="font-size: 0.9rem; color: var(--clay-text);">{{ $product->user->name ?? $product->seller->name ?? 'Penjual' }}</div>
+                    <a href="{{ route('seller.store', $product->user_id) }}" class="fw-bold text-decoration-none" style="font-size: 0.9rem; color: var(--clay-text);">
+                        {{ $product->user->name ?? $product->seller->name ?? 'Penjual' }}
+                    </a>
                     <div style="font-size: 0.75rem; color: var(--clay-text-muted);">Seller selltobuy</div>
                 </div>
             </div>
@@ -429,7 +421,9 @@
                 <div class="seller-card mb-4 d-none d-lg-flex">
                     <div class="seller-avatar"><i class="bi bi-shop"></i></div>
                     <div>
-                        <div class="fw-bold" style="font-size: 0.9rem; color: var(--clay-text);">{{ $product->user->name ?? $product->seller->name ?? 'Penjual' }}</div>
+                        <a href="{{ route('seller.store', $product->user_id) }}" class="fw-bold text-decoration-none" style="font-size: 0.9rem; color: var(--clay-text);">
+                            {{ $product->user->name ?? $product->seller->name ?? 'Penjual' }}
+                        </a>
                         <div style="font-size: 0.75rem; color: var(--clay-text-muted);">
                             <i class="bi bi-patch-check-fill me-1" style="color:var(--brand-cyan);"></i> Seller Terverifikasi selltobuy
                         </div>

@@ -58,7 +58,7 @@
             box-shadow: inset 4px 4px 8px var(--clay-shadow-dark), inset -4px -4px 8px var(--clay-shadow-light);
             display: flex; align-items: center; justify-content: center;
             color: var(--brand-cyan); font-size: 2.5rem; flex-shrink: 0;
-            overflow: hidden; /* Penting agar gambar tidak keluar kotak */
+            overflow: hidden;
         }
         .profile-avatar img {
             width: 100%; height: 100%; object-fit: cover;
@@ -179,6 +179,20 @@
                 <div class="flex-grow-1">
                     <div class="fw-bold">Pesanan Saya</div>
                     <small class="text-muted">Lihat status & riwayat pesanan</small>
+                </div>
+                {{-- BADGE NOTIFIKASI PESANAN AKTIF --}}
+                @if($activeOrdersCount > 0)
+                <span class="badge bg-danger rounded-pill">{{ $activeOrdersCount }}</span>
+                @else
+                <i class="bi bi-chevron-right text-muted"></i>
+                @endif
+            </a>
+
+            <a href="{{ route('wishlist.index') }}" class="menu-item">
+                <div class="icon-box"><i class="bi bi-heart-fill"></i></div>
+                <div class="flex-grow-1">
+                    <div class="fw-bold">Wishlist Saya</div>
+                    <small class="text-muted">Barang favorit yang disimpan</small>
                 </div>
                 <i class="bi bi-chevron-right text-muted"></i>
             </a>

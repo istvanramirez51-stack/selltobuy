@@ -142,11 +142,44 @@
         .product-img-wrap {
             height: 180px; background: #f1f5f9;
             display: flex; align-items: center; justify-content: center; overflow: hidden;
+            position: relative; /* Tambahkan relative agar tombol wishlist bisa absolute */
         }
         .product-img-wrap img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.3s ease; }
 
         .product-category { font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; color: var(--brand-cyan); }
         .product-price { font-size: 1.1rem; font-weight: 800; color: var(--clay-text); }
+
+        /* Tombol Wishlist */
+        .btn-wishlist-position {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: rgba(255, 255, 255, 0.9);
+            border: none;
+            border-radius: 50%;
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #ef4444;
+            cursor: pointer;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+            transition: all 0.2s;
+            z-index: 10;
+            touch-action: manipulation;
+        }
+        .btn-wishlist-position:hover {
+            background: #fff;
+            transform: scale(1.1);
+        }
+        .btn-wishlist-position.saved {
+            background: #ef4444;
+            color: #fff;
+        }
+        .btn-wishlist-position.saved i::before {
+            content: "\F417"; /* Kode untuk heart-fill */
+        }
 
         /* Bungkus Tombol agar tidak tertekan di HP */
         .product-actions {
@@ -299,11 +332,26 @@
     @endif
 
     <section id="katalog">
-        <div class="d-flex align-items-center justify-content-between mb-4" data-aos="fade-up">
+        <div class="d-flex align-items-center justify-content-between mb-4 flex-wrap gap-2" data-aos="fade-up">
             <div class="section-label">Katalog Produk</div>
-            @if(request('search') || request('category'))
-            <a href="{{ route('home') }}" class="btn btn-clay-outline"><i class="bi bi-x me-1"></i> Reset</a>
-            @endif
+            
+            <div class="d-flex align-items-center gap-2">
+                {{-- Dropdown Sortir --}}
+                <form action="{{ route('home') }}" method="GET" id="sortForm" class="d-flex align-items-center gap-2">
+                    @if(request('search')) <input type="hidden" name="search" value="{{ request('search') }}"> @endif
+                    @if(request('category')) <input type="hidden" name="category" value="{{ request('category') }}"> @endif
+                    
+                    <select name="sort" onchange="this.form.submit()" class="form-select form-select-sm" style="width: auto; background: var(--bg-body); border: 1px solid transparent; box-shadow: inset 3px 3px 6px var(--clay-shadow-dark), inset -3px -3px 6px var(--clay-shadow-light); border-radius: 12px; padding: 0.5rem 1rem; font-weight: 600; color: var(--clay-text);">
+                        <option value="newest" {{ request('sort') == 'newest' ? 'selected' : '' }}>Terbaru</option>
+                        <option value="price_asc" {{ request('sort') == 'price_asc' ? 'selected' : '' }}>Harga Termurah</option>
+                        <option value="price_desc" {{ request('sort') == 'price_desc' ? 'selected' : '' }}>Harga Termahal</option>
+                    </select>
+                </form>
+
+                @if(request('search') || request('category') || request('sort'))
+                <a href="{{ route('home') }}" class="btn btn-clay-outline"><i class="bi bi-x me-1"></i> Reset</a>
+                @endif
+            </div>
         </div>
 
         <div class="row g-3 g-md-4">
@@ -316,6 +364,15 @@
                         @else
                             <div class="text-center text-muted"><i class="bi bi-image fs-2 d-block mb-1"></i><span style="font-size:0.75rem;">Tidak Ada Gambar</span></div>
                         @endif
+
+                        {{-- TOMBOL WISHLIST --}}
+                        @auth
+                        <button type="button" 
+                                class="btn-wishlist-position btn-add-wishlist" 
+                                data-id="{{ $product->id }}">
+                            <i class="bi bi-heart"></i>
+                        </button>
+                        @endauth
                     </div>
                     <div class="p-3 d-flex flex-column">
                         <div class="product-category mb-1">
@@ -380,6 +437,8 @@
     document.addEventListener("DOMContentLoaded", function () {
         if (typeof AOS !== 'undefined') AOS.init({ once: true, duration: 500 });
         const toast = document.getElementById('cartToast');
+        
+        // Script Keranjang
         document.querySelectorAll('.btn-add-cart').forEach(btn => {
             btn.addEventListener('click', function(e) {
                 e.preventDefault();
@@ -396,6 +455,33 @@
                         toast.classList.add('show');
                         setTimeout(() => { toast.classList.remove('show'); }, 2000);
                         document.querySelectorAll('.cart-count-badge').forEach(badge => { badge.innerText = data.cartCount; });
+                    }
+                });
+            });
+        });
+
+        // Script Wishlist
+        document.querySelectorAll('.btn-add-wishlist').forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                e.preventDefault();
+                const productId = this.getAttribute('data-id');
+                
+                fetch('{{ route("wishlist.store") }}', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-CSRF-TOKEN': document.querySelector('meta[name="csrf-token"]').getAttribute('content'),
+                        'X-Requested-With': 'XMLHttpRequest'
+                    },
+                    body: JSON.stringify({ product_id: productId })
+                })
+                .then(res => res.json())
+                .then(data => {
+                    if(data.success) {
+                        this.classList.toggle('saved');
+                        toast.querySelector('.toast-msg').innerText = data.success;
+                        toast.classList.add('show');
+                        setTimeout(() => { toast.classList.remove('show'); }, 2000);
                     }
                 });
             });

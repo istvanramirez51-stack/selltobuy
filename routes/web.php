@@ -15,6 +15,9 @@ use App\Http\Controllers\CartController;
 Route::get('/', [HomeController::class, 'index'])->name('home');
 Route::get('/product/{slug}', [HomeController::class, 'show'])->name('products.show');
 
+// Halaman Toko Penjual (Publik) - DIPINDAHKAN KE SINI
+Route::get('/toko/{id}', [HomeController::class, 'storefront'])->name('seller.store');
+
 // 2. GROUP AKSES PERLU LOGIN
 Route::middleware(['auth', 'verified'])->group(function () {
 
@@ -55,10 +58,14 @@ Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('/struk-pesanan/{id}', [OrderController::class, 'invoice'])->name('buyer.invoice');
     Route::post('/pesanan-saya/{id}/upload-proof', [OrderController::class, 'uploadProof'])->name('buyer.uploadProof');
 
+    // === ROUTE WISHLIST ===
+    Route::get('/wishlist', [App\Http\Controllers\WishlistController::class, 'index'])->name('wishlist.index');
+    Route::post('/wishlist/tambah', [App\Http\Controllers\WishlistController::class, 'store'])->name('wishlist.store');
+    Route::delete('/wishlist/hapus/{id}', [App\Http\Controllers\WishlistController::class, 'destroy'])->name('wishlist.destroy');
+
     // === ROUTE PEMBELI ===
     Route::get('/akun', [OrderController::class, 'buyerDashboard'])->name('buyer.dashboard');
     Route::get('/pesanan-saya', [OrderController::class, 'buyerOrders'])->name('buyer.orders');
-
     Route::post('/pesanan-saya/{id}/cancel', [OrderController::class, 'cancelOrder'])->name('buyer.cancelOrder');
 
     // Khusus Admin
